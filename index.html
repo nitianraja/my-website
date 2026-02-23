@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footvector | Police, Army & Security Footwear </title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        'military-green': '#354F38',
+                        'police-blue': '#1a237e',
+                        'security-grey': '#37474f',
+                        'tactical-black': '#111111',
+                        'accent-gold': '#fbbf24'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #354F38; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1a237e; 
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(17, 17, 17, 0.7), rgba(17, 17, 17, 0.7)), url('edited-adjusted-1761146096479.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Modal transition */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-tactical-black/95 text-white shadow-lg backdrop-blur-sm border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-accent-gold text-2xl"></i>
+                    <span class="font-heading font-bold text-2xl tracking-wider text-white">FOOTVECTOR</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-accent-gold transition-colors duration-300 font-medium text-sm uppercase tracking-wide">Home</a>
+                        <a href="#product" class="hover:text-accent-gold transition-colors duration-300 font-medium text-sm uppercase tracking-wide">Product</a>
+                        <a href="#service" class="hover:text-accent-gold transition-colors duration-300 font-medium text-sm uppercase tracking-wide">Service</a>
+                        <a href="#contact" class="hover:text-accent-gold transition-colors duration-300 font-medium text-sm uppercase tracking-wide">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Right Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+919999999999" class="text-sm font-medium hover:text-accent-gold transition flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> +91-9808132903
+                    </a>
+                    <button onclick="openEnquiryModal()" class="bg-military-green hover:bg-green-800 text-white px-5 py-2 rounded-md font-heading font-bold uppercase tracking-wider text-sm transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Enquire Now
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-tactical-black border-t border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">Home</a>
+                <a href="#product" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">Product</a>
+                <a href="#service" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">Service</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">Contact</a>
+                <div class="pt-4 border-t border-gray-700">
+                    <button onclick="openEnquiryModal()" class="w-full bg-military-green text-white px-4 py-3 rounded text-center font-bold uppercase">Enquire Now</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-bg h-screen flex items-center justify-center relative pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/80"></div>
+        <div class="relative z-10 text-center max-w-4xl px-4">
+            <div class="inline-block bg-accent-gold text-black font-bold px-3 py-1 rounded mb-4 text-sm uppercase tracking-widest animate-pulse">
+                Trusted by Forces
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                Professional Footwear for <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">Police, Army & Security</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto font-light">
+                Durable, comfortable, and mission-ready shoes engineered for the toughest terrains and longest duties.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openEnquiryModal()" class="bg-accent-gold hover:bg-yellow-500 text-black px-8 py-4 rounded-md font-heading font-bold text-lg uppercase tracking-wider transition-all shadow-lg transform hover:scale-105">
+                    Enquire Now
+                </button>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black px-8 py-4 rounded-md font-heading font-bold text-lg uppercase tracking-wider transition-all">
+                    Contact Us
+                </a>
+            </div>
+            <p class="mt-8 text-gray-400 text-sm">
+                Footvector: Leading manufacturers of tactical and Security Shoes.
+            </p>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="service" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-tactical-black mb-4">Our Services</h2>
+                <div class="h-1 w-20 bg-military-green mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Providing end-to-end footwear solutions for defense and private security sectors.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Image Collage Side -->
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="a1.png" class="rounded-lg shadow-xl h-64 w-full object-cover transform translate-y-4" alt="Tactical Boot">
+                        <img src="a2.png" class="rounded-lg shadow-xl h-64 w-full object-cover transform -translate-y-4" alt="Army Shoes">
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 bg-police-blue p-4 rounded-full text-white">
+                            <i class="fa-solid fa-person-military-rifle text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Army & Tactical Manufacturing</h3>
+                            <p class="text-gray-600">Rugged, camouflage-ready, and durable footwear designed to withstand tough terrain and extreme weather conditions.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 bg-military-green p-4 rounded-full text-white">
+                            <i class="fa-solid fa-user-shield text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Police & Official Shoes</h3>
+                            <p class="text-gray-600">High-shine leather, lightweight soles, and long-duty comfort engineered specifically for police forces.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 bg-security-grey p-4 rounded-full text-white">
+                            <i class="fa-solid fa-building-shield text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Security Guard Footwear</h3>
+                            <p class="text-gray-600">Smart, durable, and slip-resistant shoes for private security agencies and industrial guards.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 bg-accent-gold p-4 rounded-full text-black">
+                            <i class="fa-solid fa-truck-fast text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Pan-India Logistics</h3>
+                            <p class="text-gray-600">Efficient logistics network ensuring on-time delivery for bulk orders across India and exports.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-military-green font-bold tracking-wider uppercase text-sm">Our Catalog</span>
+                <h2 class="text-4xl font-heading font-bold text-tactical-black mb-4">Premium Footwear Range</h2>
+                <div class="h-1 w-20 bg-military-green mx-auto"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customers & Testimonials -->
+    <section id="customers" class="py-20 bg-tactical-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-20 border-b border-gray-700 pb-12">
+                <div>
+                    <div class="text-accent-gold text-5xl font-heading font-bold mb-2">4.9/5</div>
+                    <div class="flex justify-center text-accent-gold gap-1 mb-2 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-400">Average Rating (500+ Reviews)</p>
+                </div>
+                <div>
+                    <div class="text-white text-5xl font-heading font-bold mb-2">500+</div>
+                    <p class="text-gray-400">Happy Clients Across India</p>
+                </div>
+                <div>
+                    <div class="text-white text-5xl font-heading font-bold mb-2">20+</div>
+                    <p class="text-gray-400">International Exports</p>
+                </div>
+            </div>
+
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-heading font-bold mb-4">What Our Clients Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review Card 1 -->
+                <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                    <div class="flex text-accent-gold mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Footvector shoes are durable and comfortable for long duty hours. Highly recommended for forces."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-military-green w-10 h-10 rounded-full flex items-center justify-center font-bold">MS</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Ms Army Store</h4>
+                            <p class="text-xs text-gray-500">Delhi, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                    <div class="flex text-accent-gold mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Excellent quality and timely delivery. Perfect for our bulk orders for security agencies."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-police-blue w-10 h-10 rounded-full flex items-center justify-center font-bold">RS</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Rajan Shoes</h4>
+                            <p class="text-xs text-gray-500">Mumbai, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-700">
+                    <div class="flex text-accent-gold mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Reliable supplier for safety and tactical footwear. Great support and logistics."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-security-grey w-10 h-10 rounded-full flex items-center justify-center font-bold">GS</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Global Secure Traders</h4>
+                            <p class="text-xs text-gray-500">Dubai, UAE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Profile & Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Text Info -->
+                <div>
+                    <h2 class="text-4xl font-heading font-bold text-tactical-black mb-6">Company Profile & Contact</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        With over 25 years of experience, <strong>Footvector</strong> stands as a pillar of quality in the footwear manufacturing industry. We specialize in bulk manufacturing and custom orders for the police, army, and private security sectors, ensuring every pair meets the highest standards of durability and comfort.
+                    </p>
+                    
+                    <div class="space-y-6 mt-8">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot text-military-green text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Factory Address</h4>
+                                <p class="text-gray-600">R.K. FOOTWEAR<br>Sewla Sarai Gwalior Road, Agra, Uttar Pradesh, India 282001</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope text-military-green text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Email Us</h4>
+                                <a href="mailto:info@footvector.com" class="text-blue-600 hover:underline">info@footvector.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3 mt-4">
+                            <h4 class="font-bold text-lg">Call Us Directly</h4>
+                            <div class="flex gap-4 flex-wrap">
+                                <a href="tel:+919999999999" class="flex items-center gap-2 bg-tactical-black text-white px-6 py-3 rounded hover:bg-gray-800 transition">
+                                    <i class="fa-solid fa-phone"></i> +91-8755456528
+                                </a>
+                                <a href="tel:+918888888888" class="flex items-center gap-2 bg-military-green text-white px-6 py-3 rounded hover:bg-green-800 transition">
+                                    <i class="fa-solid fa-phone"></i> +91-9808132903
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="h-96 w-full rounded-xl overflow-hidden shadow-2xl bg-gray-200">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113579.6766645366!2d77.90997127606132!3d27.17630985223078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39740d857c2f41d9%3A0x784aef38a9523b42!2sAgra%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1684323212345!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <i class="fa-solid fa-shield-halved text-accent-gold text-xl"></i>
+                <span class="font-heading font-bold text-xl text-white tracking-wider">FOOTVECTOR</span>
+            </div>
+            <p class="mb-6 text-sm">Manufacturers of Police, Army & Security Footwear.</p>
+            
+            <div class="flex justify-center space-x-6 mb-8 text-sm uppercase tracking-wide">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#product" class="hover:text-white transition">Product</a>
+                <a href="#service" class="hover:text-white transition">Service</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-xs">
+                &copy; 2025 Footvector. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enquiry Modal -->
+    <div id="enquiryModal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg overflow-hidden transform transition-all scale-95 opacity-0 active:scale-100 active:opacity-100" id="modalContent">
+            <!-- Modal Header -->
+            <div class="bg-tactical-black text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-heading font-bold text-xl">Enquire Now</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl focus:outline-none">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6">
+                <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Product ID</label>
+                            <input type="text" id="modalProductId" name="product_id" class="w-full bg-gray-100 border border-gray-300 rounded p-2 text-sm font-mono text-gray-600 focus:outline-none" readonly placeholder="General Enquiry">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Quantity (Min 24)</label>
+                            <input type="number" name="quantity" min="24" value="24" required class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="Minimum 24 Pairs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Full Name</label>
+                        <input type="text" name="full_name" required class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="John Doe">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Company /Shop Name</label>
+                        <input type="text" name="company_name" class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="e.g. Eagle Security Services">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Contact No.</label>
+                            <input type="tel" name="contact" required class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="+91...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">location/city</label>
+                            <input type="text" name="city" required class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="City">
+                        </div>
+
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Size</label>
+                            <input type="text" name="size" required class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="Size">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Message (Optional)</label>
+                        <textarea name="message" rows="3" class="w-full border border-gray-300 rounded p-2 text-sm focus:ring-2 focus:ring-military-green focus:border-transparent outline-none" placeholder="Any specific requirements?"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-military-green hover:bg-green-800 text-white font-bold py-3 rounded shadow-md transition-colors uppercase tracking-wider">Submit Enquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded shadow-lg transform translate-y-20 transition-transform duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-check-circle"></i>
+        <span>Enquiry Sent Successfully!</span>
+    </div>
+
+    <script>
+        // Dummy Product Data
+        const products = [
+            { id: 'OXF-206', name: 'POLICE UNIFORM OXFORD TAN', category: 'Police', price: '₹460', image: 'oxf-206.png', desc: 'Geniune Plain leather,<br>Pu Sole' },
+            { id: 'DMS-200', name: 'SECURITY DMS SHOES', category: 'Security', price: '₹370', image: 'dms-200.jpg', desc: 'Geniune leather ,<br>Anti resistant Airmix Sole.' },
+            { id: 'DMS-205', name: 'POLICE UNIFORM DMS SHOES', category: 'Police', price: '₹470', image: 'dms-205.png', desc: 'Geniune leather,<br>light Weigth PU Sole' },
+            { id: 'OXF-106', name: 'NAVY UNIFORM SHOES', category: 'Defence', price: '₹330', image: 'oxf-106.png', desc: 'Patent Synthetic Material,<br>Airmix Sole' },
+            { id: 'DMS-208', name: 'POLICE UNIFORM DMS SHOES', category: 'Police', price: '₹400', image: 'dms-208.png', desc: 'Patent Synthetic leather,<br>Airmix Sole' },
+            { id: 'OXF-107', name: 'POLICE SHOES WITHOUT LACE', category: 'Police', price: '₹400', image: 'oxf-107.png', desc: 'Geniune Plain leather,<br>light weigth PU Sole' },
+            { id: 'OXF-109', name: 'FORMAL OXFORD SHOES', category: 'Office', price: '₹350', image: 'oxf-109.jpg', desc: 'Geniune Plain leather,<br>Airmix Sole' },
+            { id: 'OXF-201', name: 'POLICE OXFORD SHOES TAN', category: 'POlice', price: '₹380', image: 'oxf-201.jpg', desc: 'Geniune Plain leather,<br>Airmix Sole' },
+            { id: 'OXF-205', name: 'POLICE SHOES WITHOUT LACE TAN', category: 'Police', price: '₹430', image: 'oxf-205.png', desc: 'Geniune Plain leather,<br>light Weigth PU Sole' },
+            { id: 'DMS-211', name: 'DMS SHOES TAN COLOUR', category: 'Police', price: '₹430', image: 'dms -211.png', desc: 'Geniune Plain leather,<br>Anti Resistant Airmix Sole' },
+            { id: 'FS-502', name: 'OFFICE FORMAL SHOES', category: 'Office', price: '₹420', image: 'fs-502.png', desc: 'Geniune Plain leather,<br>TPR Sole' },
+            { id: 'US-301', name: 'NAVY WHITE UNIFORM SHOES', category: 'Defence', price: '₹320', image: 'us-301.jpg', desc: 'White Synthetic leather,<br>light Weight PVC Sole' },
+            { id: 'SS-402', name: 'SAFETY SHOES FOR INDUSTRY', category: 'Industrial', price: '₹360', image: 'ss-402.png', desc: 'Geniune Plain leather,<br>Anti Resistant Airmix Sole' },
+            { id: 'BT-213', name: 'OFFICER DMS SHOES TAN', category: 'Police', price: '₹460', image: 'dms-213.png', desc: 'Geniune Plain leather,<br>light weight PU Sole' },
+            { id: 'DMS-301', name: 'OFFICE FORMAL BOOT', category: 'Office', price: '₹550', image: 'bt-301.png', desc: 'Geniune Plain leather,<br>light weight TPR Sole' },
+            { id: 'OXF-208', name: 'UNIFORM SHOES TAN', category: 'Police', price: '₹440', image: 'oxf-208.png', desc: 'Geniune Plain leather,<br>light weight PU Sole' },
+        ];
+
+        // Generate Products
+        const productGrid = document.getElementById('product-grid');
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100 group';
+            card.innerHTML = `
+                <div class="h-48 overflow-hidden relative">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <span class="absolute top-3 right-3 bg-military-green text-white text-xs font-bold px-2 py-1 rounded shadow">${product.category}</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <p class="text-xs text-gray-500 font-mono">${product.id}</p>
+                            <h3 class="font-bold text-gray-900 text-lg leading-tight">${product.name}</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-military-green font-bold text-lg">${product.price}</span>
+                            <span class="text-xs text-red-600 font-bold">MOQ: 24 Pairs</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.desc}</p>
+                    <button onclick="openEnquiryModal('${product.id}')" class="w-full border-2 border-military-green text-military-green hover:bg-military-green hover:text-white font-bold py-2 rounded transition-colors uppercase text-sm">
+                        Enquire Now
+                    </button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+
+        // Mobile Menu Logic
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('enquiryModal');
+        const modalContent = document.getElementById('modalContent');
+        const productIdInput = document.getElementById('modalProductId');
+
+        function openEnquiryModal(productId = 'General Enquiry') {
+            productIdInput.value = productId;
+            modal.classList.add('active');
+            
+            // Animation class for content
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.remove('active');
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Form Submission Logic
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Sending...';
+            submitBtn.disabled = true;
+
+            try {
+                // Get form data
+                const formData = new FormData(event.target);
+                
+                // Send data to PHP file
+                const response = await fetch('save-form.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.text();
+                
+                if (result.trim() === 'OK') {
+                    closeModal();
+                    showToast();
+                    event.target.reset();
+                } else {
+                    alert('Error: ' + result);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to submit enquiry. Please try again.');
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Toast Notification
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
